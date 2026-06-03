@@ -1,0 +1,89 @@
+@baseUrl = http://localhost:8080/api/v1
+### Login để lấy token
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "admin"
+}
+
+### Sử dụng token từ request trên
+@authToken = {{login.response.body.token}}
+
+###
+GET {{baseUrl}}/admin/services/1
+Authorization: Bearer {{authToken}}
+
+###
+GET {{baseUrl}}/admin/categories
+Authorization: Bearer {{authToken}}
+
+###
+GET {{baseUrl}}/admin/roles
+Authorization: Bearer {{authToken}}
+
+###
+GET {{baseUrl}}/admin/employees
+Authorization: Bearer {{authToken}}
+
+###
+PUT {{baseUrl}}/admin/employees/2
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "roleIds":[2,3]
+}
+
+###
+GET {{baseUrl}}/admin/customers
+Authorization: Bearer {{authToken}}
+###
+GET {{baseUrl}}/admin/staffs
+Authorization: Bearer {{authToken}}
+###
+GET {{baseUrl}}/admin/bookings
+Authorization: Bearer {{authToken}}
+###
+GET {{baseUrl}}/admin/bookings/1
+Authorization: Bearer {{authToken}}
+
+###
+PUT {{baseUrl}}/admin/customers/2
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "email": "duy1@gmail.com",
+  "firstName": "Duy",
+  "lastName": "Nguyễn",
+  "phone": "0987654321",
+  "password": null, 
+  "image": null 
+}
+
+###
+PUT {{baseUrl}}/admin/bookings/1
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "customerEmail":null,
+    "guestName":"duy",
+    "guestPhone":"duy",
+    "bookingDate":"2026-04-17",
+    "notes":"",
+    "details":[
+        {
+            "id":2,
+            "serviceId":7,
+            "optionId":40,
+            "staffId":2,
+            "startTime":"13:24:00"}
+        ]
+}
+
+###
+GET http://localhost:8080/api/v1/public/bookings/available-times?date=2024-06-20&serviceId=4&optionId=1
